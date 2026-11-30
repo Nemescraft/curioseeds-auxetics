@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2545">
+  <meta name="description" content="Companion webpage for CurioSeeds Doctoral Forum poster: 3D Antichiral Auxetic Metamaterials &amp; Inverse Design by Bálint Nemes, Maruo Lab, Yokohama National University.">
+  <title>3D Antichiral Auxetic Metamaterials &amp; Inverse Design | CurioSeeds</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+
+  <style>
+    :root {
+      --navy: #0B2545;
+      --navy-deep: #071930;
+      --royal: #0052A5;
+      --royal-accent: #1B5EBE;
+      --royal-soft: #EBF2FC;
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --border: #DCE4F0;
+      --text: #132238;
+      --text-muted: #526581;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --shadow-card: 0 6px 20px rgba(11, 37, 69, 0.06);
+      --shadow-btn: 0 4px 14px rgba(0, 82, 165, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(145deg, var(--navy-deep) 0%, var(--navy) 52%, var(--royal) 100%);
+      color: #FFFFFF;
+      padding: 28px 16px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.09) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .forum-badge {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #D7E6FA;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.375rem, 5.2vw, 1.875rem);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-author {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #DCE8F8;
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .nav-pill:hover,
+    .nav-pill:focus-visible {
+      background: rgba(255, 255, 255, 0.22);
+      outline: none;
+    }
+
+    /* Main Sections */
+    main {
+      padding: 20px 16px 36px;
+    }
+
+    section + section {
+      margin-top: 26px;
+    }
+
+    .section-header {
+      margin-bottom: 12px;
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--royal);
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .section-desc {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    /* Section 1: 3D Viewer */
+    .viewer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFBFD;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #E8EEF7;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      width: 100%;
+    }
+
+    .seg-btn {
+      flex: 1 1 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--royal);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 82, 165, 0.25);
+    }
+
+    .viewer-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #EDF2F9 68%, #DFE7F4 100%);
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 340px;
+      display: block;
+      background-color: transparent;
+      --poster-color: transparent;
+    }
+
+    @media (min-width: 640px) {
+      model-viewer {
+        height: 420px;
+      }
+    }
+
+    .viewer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+
+    .gesture-hint {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .viewer-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: #F7F9FC;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ctrl-btn:hover,
+    .ctrl-btn:focus-visible {
+      background: var(--royal-soft);
+      border-color: var(--royal-accent);
+      outline: none;
+    }
+
+    /* Section 2: Videos */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .video-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .video-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-frame {
+      position: relative;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #FFFFFF;
+    }
+
+    .video-toggle {
+      border: 1px solid var(--border);
+      background: #F7F9FC;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .video-toggle:hover,
+    .video-toggle:focus-visible {
+      background: var(--royal-soft);
+      border-color: var(--royal-accent);
+      outline: none;
+    }
+
+    .video-body {
+      padding: 12px 14px 14px;
+    }
+
+    .video-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .video-badge {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--royal);
+      background: var(--royal-soft);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .video-title {
+      margin: 0 0 4px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .video-caption {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Section 3: Code & References */
+    .resource-card {
+      padding: 18px 16px;
+    }
+
+    .repo-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .repo-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: var(--royal);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-btn);
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--royal-accent);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    @media (min-width: 520px) {
+      .btn-primary {
+        width: auto;
+        align-self: flex-start;
+      }
+    }
+
+    .refs-heading {
+      margin: 18px 0 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .ref-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ref-item {
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .ref-placeholder {
+      color: var(--text-muted);
+    }
+
+    .doi-pill {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--royal-soft);
+      color: var(--royal);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid #C9DCF6;
+      word-break: break-all;
+    }
+
+    .doi-pill:hover,
+    .doi-pill:focus-visible {
+      background: #DCE9FA;
+      outline: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 0 16px 28px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="forum-badge">CurioSeeds Doctoral Forum</span>
+      <h1>3D Antichiral Auxetic Metamaterials &amp; Inverse Design</h1>
+      <p class="hero-author">Bálint Nemes — Maruo Lab, Yokohama National University</p>
+      <nav class="hero-nav" aria-label="Page sections">
+        <a class="nav-pill" href="#viewer">3D Unit Cell</a>
+        <a class="nav-pill" href="#simulations">Simulations</a>
+        <a class="nav-pill" href="#resources">Code &amp; Refs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Section 1: Interactive 3D Unit Cell -->
+      <section id="viewer" aria-labelledby="viewer-heading">
+        <div class="section-header">
+          <span class="section-kicker">Section 1 · Interactive Geometry</span>
+          <h2 class="section-title" id="viewer-heading">3D Antichiral Unit Cell &amp; Lattice</h2>
+          <p class="section-desc">Inspect the 3D-printable antichiral geometry in real time on your phone.</p>
+        </div>
+
+        <div class="card">
+          <div class="viewer-toolbar">
+            <div class="segmented" role="group" aria-label="Select 3D model">
+              <button
+                type="button"
+                class="seg-btn"
+                id="btn-unit-cell"
+                data-src="assets/unit_cell.glb"
+                data-alt="3D antichiral auxetic unit cell geometry"
+                aria-pressed="true">
+                Unit Cell (1×1×1)
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                id="btn-lattice"
+                data-src="assets/lattice_5x5x5.glb"
+                data-alt="3D antitetrachiral 5 by 5 by 5 compact auxetic lattice"
+                aria-pressed="false">
+                5×5×5 Lattice
+              </button>
+            </div>
+          </div>
+
+          <div class="viewer-stage">
+            <model-viewer
+              id="auxetic-viewer"
+              src="assets/unit_cell.glb"
+              alt="3D antichiral auxetic unit cell geometry"
+              camera-controls
+              touch-action="pan-y"
+              auto-rotate
+              auto-rotate-delay="1200"
+              rotation-per-second="20deg"
+              environment-image="neutral"
+              exposure="1.05"
+              shadow-intensity="0.85"
+              shadow-softness="0.8"
+              camera-orbit="35deg 68deg 105%"
+              min-camera-orbit="auto auto 45%"
+              max-camera-orbit="auto auto 220%">
+            </model-viewer>
+          </div>
+
+          <div class="viewer-footer">
+            <span class="gesture-hint">Drag to orbit · Pinch to zoom</span>
+            <div class="viewer-actions">
+              <button type="button" class="ctrl-btn" id="btn-reset-view">Reset View</button>
+              <button type="button" class="ctrl-btn" id="btn-toggle-rotate" aria-pressed="true">Pause Rotate</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Animations & Simulation -->
+      <section id="simulations" aria-labelledby="simulations-heading">
+        <div class="section-header">
+          <span class="section-kicker">Section 2 · Inverse Design &amp; FEA</span>
+          <h2 class="section-title" id="simulations-heading">Topology Optimization &amp; PBC Deformation</h2>
+          <p class="section-desc">Sequential linear programming (SLP) evolution and periodic boundary condition (PBC) auxetic response.</p>
+        </div>
+
+        <div class="video-grid">
+          <article class="card video-card">
+            <div class="video-frame">
+              <video
+                src="assets/slp_pbc_2d_iterations.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="SLP topology optimization evolution with periodic boundary conditions">
+              </video>
+            </div>
+            <div class="video-body">
+              <div class="video-meta">
+                <span class="video-badge">PBC · Evolution</span>
+                <button type="button" class="video-toggle" aria-label="Pause video">Pause</button>
+              </div>
+              <h3 class="video-title">SLP Topology Evolution (PBC)</h3>
+              <p class="video-caption">Iterative structural optimization under periodic boundary conditions.</p>
+            </div>
+          </article>
+
+          <article class="card video-card">
+            <div class="video-frame">
+              <video
+                src="assets/slp_pbc_2d_deformation_3x3.mp4"
+                poster="assets/slp_pbc_2d_deformation_3x3_preview.png"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="3 by 3 periodic boundary condition auxetic deformation with Poisson ratio minus 0.499">
+              </video>
+            </div>
+            <div class="video-body">
+              <div class="video-meta">
+                <span class="video-badge">ν_xy = −0.499</span>
+                <button type="button" class="video-toggle" aria-label="Pause video">Pause</button>
+              </div>
+              <h3 class="video-title">PBC Auxetic Deformation (3×3)</h3>
+              <p class="video-caption">Lateral contraction/expansion across a 3×3 periodic tessellation (scale 1.5×).</p>
+            </div>
+          </article>
+
+          <article class="card video-card">
+            <div class="video-frame">
+              <video
+                src="assets/slp_2d_iterations.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="Standard SLP topology optimization iteration history">
+              </video>
+            </div>
+            <div class="video-body">
+              <div class="video-meta">
+                <span class="video-badge">Standard · Evolution</span>
+                <button type="button" class="video-toggle" aria-label="Pause video">Pause</button>
+              </div>
+              <h3 class="video-title">SLP Topology Evolution (Standard)</h3>
+              <p class="video-caption">Convergence of the inverse-designed auxetic unit-cell motif.</p>
+            </div>
+          </article>
+
+          <article class="card video-card">
+            <div class="video-frame">
+              <video
+                src="assets/slp_2d_deformation_3x3.mp4"
+                poster="assets/slp_2d_deformation_3x3_preview.png"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="3 by 3 standard auxetic deformation with Poisson ratio minus 0.480">
+              </video>
+            </div>
+            <div class="video-body">
+              <div class="video-meta">
+                <span class="video-badge">ν_xy = −0.480</span>
+                <button type="button" class="video-toggle" aria-label="Pause video">Pause</button>
+              </div>
+              <h3 class="video-title">Standard Auxetic Deformation (3×3)</h3>
+              <p class="video-caption">Simulated 3×3 displacement field confirming negative Poisson's ratio (scale 1.5×).</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: Code & References -->
+      <section id="resources" aria-labelledby="resources-heading">
+        <div class="section-header">
+          <span class="section-kicker">Section 3 · Open Source &amp; Literature</span>
+          <h2 class="section-title" id="resources-heading">Code &amp; References</h2>
+        </div>
+
+        <div class="card resource-card">
+          <div class="repo-block">
+            <p class="repo-desc">
+              Explore the <strong>structopt</strong> inverse-design solver, periodic boundary condition homogenization scripts, and CAD/STL generation tools on GitHub.
+            </p>
+            <a
+              class="btn-primary"
+              href="https://github.com/Nemescraft/structopt"
+              target="_blank"
+              rel="noopener noreferrer">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              View structopt on GitHub
+            </a>
+          </div>
+
+          <h3 class="refs-heading">References</h3>
+          <!-- TODO: Replace placeholder citations and DOI URLs below with your exact poster bibliography -->
+          <ol class="ref-list">
+            <li class="ref-item">
+              <span class="ref-placeholder">[Placeholder 1] Author(s), &ldquo;Three-dimensional antichiral mechanical metamaterials with tunable negative Poisson&rsquo;s ratio,&rdquo; <em>Journal Name</em>, Year.</span>
+              <br>
+              <a class="doi-pill" href="https://doi.org/10.xxxx/placeholder-1" target="_blank" rel="noopener noreferrer">DOI: 10.xxxx/placeholder-1</a>
+            </li>
+            <li class="ref-item">
+              <span class="ref-placeholder">[Placeholder 2] Author(s), &ldquo;Inverse design of auxetic metamaterials via sequential linear programming and periodic homogenization,&rdquo; <em>Journal Name</em>, Year.</span>
+              <br>
+              <a class="doi-pill" href="https://doi.org/10.xxxx/placeholder-2" target="_blank" rel="noopener noreferrer">DOI: 10.xxxx/placeholder-2</a>
+            </li>
+            <li class="ref-item">
+              <span class="ref-placeholder">[Placeholder 3] Author(s), &ldquo;Micro-stereolithography fabrication of 3D chiral/antichiral metamaterial lattices,&rdquo; <em>Journal Name</em>, Year.</span>
+              <br>
+              <a class="doi-pill" href="https://doi.org/10.xxxx/placeholder-3" target="_blank" rel="noopener noreferrer">DOI: 10.xxxx/placeholder-3</a>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    CurioSeeds Doctoral Forum · Maruo Lab, Yokohama National University
+  </footer>
+
+  <script>
+    (function () {
+      const viewer = document.getElementById('auxetic-viewer');
+      const btnUnitCell = document.getElementById('btn-unit-cell');
+      const btnLattice = document.getElementById('btn-lattice');
+      const btnReset = document.getElementById('btn-reset-view');
+      const btnRotate = document.getElementById('btn-toggle-rotate');
+      const DEFAULT_ORBIT = '35deg 68deg 105%';
+
+      function selectModel(activeBtn, inactiveBtn) {
+        const src = activeBtn.getAttribute('data-src');
+        const alt = activeBtn.getAttribute('data-alt');
+        if (viewer.getAttribute('src') !== src) {
+          viewer.setAttribute('src', src);
+          viewer.setAttribute('alt', alt);
+        }
+        activeBtn.setAttribute('aria-pressed', 'true');
+        inactiveBtn.setAttribute('aria-pressed', 'false');
+      }
+
+      btnUnitCell.addEventListener('click', function () {
+        selectModel(btnUnitCell, btnLattice);
+      });
+
+      btnLattice.addEventListener('click', function () {
+        selectModel(btnLattice, btnUnitCell);
+      });
+
+      btnReset.addEventListener('click', function () {
+        viewer.cameraOrbit = DEFAULT_ORBIT;
+        viewer.fieldOfView = 'auto';
+        if (typeof viewer.jumpCameraToGoal === 'function') {
+          viewer.jumpCameraToGoal();
+        }
+      });
+
+      btnRotate.addEventListener('click', function () {
+        const isRotating = viewer.hasAttribute('auto-rotate');
+        if (isRotating) {
+          viewer.removeAttribute('auto-rotate');
+          btnRotate.textContent = 'Auto Rotate';
+          btnRotate.setAttribute('aria-pressed', 'false');
+        } else {
+          viewer.setAttribute('auto-rotate', '');
+          btnRotate.textContent = 'Pause Rotate';
+          btnRotate.setAttribute('aria-pressed', 'true');
+        }
+      });
+
+      const videoCards = document.querySelectorAll('.video-card');
+      videoCards.forEach(function (card) {
+        const video = card.querySelector('video');
+        const toggle = card.querySelector('.video-toggle');
+        if (!video || !toggle) return;
+
+        function syncLabel() {
+          toggle.textContent = video.paused ? 'Play' : 'Pause';
+          toggle.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+        }
+
+        toggle.addEventListener('click', function () {
+          if (video.paused) {
+            video.play().catch(function () {});
+          } else {
+            video.pause();
+          }
+          syncLabel();
+        });
+
+        video.addEventListener('play', syncLabel);
+        video.addEventListener('pause', syncLabel);
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            const video = entry.target;
+            if (entry.isIntersecting) {
+              if (video.paused) {
+                video.play().catch(function () {});
+              }
+            } else if (!video.paused) {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.25 });
+
+        document.querySelectorAll('.video-frame video').forEach(function (video) {
+          observer.observe(video);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
