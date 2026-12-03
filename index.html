@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 
@@ -43,7 +43,7 @@
 
     body {
       margin: 0;
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Montserrat', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.55;
@@ -75,6 +75,15 @@
       z-index: 1;
     }
 
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
     .forum-badge {
       display: inline-block;
       font-size: 0.6875rem;
@@ -86,7 +95,38 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 5px 11px;
       border-radius: var(--radius-pill);
-      margin-bottom: 12px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #DCE8F8;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: #FFFFFF;
+      color: var(--navy);
+    }
+
+    .lang-btn:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 1px;
     }
 
     .hero h1 {
@@ -438,10 +478,6 @@
       line-height: 1.5;
     }
 
-    .ref-placeholder {
-      color: var(--text-muted);
-    }
-
     .doi-pill {
       display: inline-flex;
       align-items: center;
@@ -475,13 +511,19 @@
 <body>
   <header class="hero">
     <div class="container">
-      <span class="forum-badge">CurioSeeds Doctoral Forum</span>
-      <h1>3D Antichiral Auxetic Metamaterials &amp; Inverse Design</h1>
-      <p class="hero-author">Bálint Nemes — Maruo Lab, Yokohama National University</p>
+      <div class="hero-top">
+        <span class="forum-badge" data-i18n="forum_badge">CurioSeeds Doctoral Forum</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" id="lang-ja" data-lang="ja" aria-pressed="false">日本語</button>
+        </div>
+      </div>
+      <h1 data-i18n="hero_title">3D Antichiral Auxetic Metamaterials &amp; Inverse Design</h1>
+      <p class="hero-author" data-i18n="hero_author">Bálint Nemes — Maruo Lab, Yokohama National University</p>
       <nav class="hero-nav" aria-label="Page sections">
-        <a class="nav-pill" href="#viewer">3D Unit Cell</a>
-        <a class="nav-pill" href="#simulations">Simulations</a>
-        <a class="nav-pill" href="#resources">Code &amp; Refs</a>
+        <a class="nav-pill" href="#viewer" data-i18n="nav_viewer">3D Unit Cell</a>
+        <a class="nav-pill" href="#simulations" data-i18n="nav_simulations">Simulations</a>
+        <a class="nav-pill" href="#resources" data-i18n="nav_resources">Code &amp; Refs</a>
       </nav>
     </div>
   </header>
@@ -491,9 +533,9 @@
       <!-- Section 1: Interactive 3D Unit Cell -->
       <section id="viewer" aria-labelledby="viewer-heading">
         <div class="section-header">
-          <span class="section-kicker">Section 1 · Interactive Geometry</span>
-          <h2 class="section-title" id="viewer-heading">3D Antichiral Unit Cell &amp; Lattice</h2>
-          <p class="section-desc">Inspect the 3D-printable antichiral geometry in real time on your phone.</p>
+          <span class="section-kicker" data-i18n="sec1_kicker">Section 1 · Interactive Geometry</span>
+          <h2 class="section-title" id="viewer-heading" data-i18n="sec1_title">3D Antichiral Unit Cell &amp; Lattice</h2>
+          <p class="section-desc" data-i18n="sec1_desc">Inspect the 3D-printable antichiral geometry in real time on your phone.</p>
         </div>
 
         <div class="card">
@@ -505,6 +547,7 @@
                 id="btn-unit-cell"
                 data-src="assets/unit_cell.glb"
                 data-alt="3D antichiral auxetic unit cell geometry"
+                data-i18n="btn_unit_cell"
                 aria-pressed="true">
                 Unit Cell (1×1×1)
               </button>
@@ -514,6 +557,7 @@
                 id="btn-lattice"
                 data-src="assets/lattice_5x5x5.glb"
                 data-alt="3D antitetrachiral 5 by 5 by 5 compact auxetic lattice"
+                data-i18n="btn_lattice"
                 aria-pressed="false">
                 5×5×5 Lattice
               </button>
@@ -541,9 +585,9 @@
           </div>
 
           <div class="viewer-footer">
-            <span class="gesture-hint">Drag to orbit · Pinch to zoom</span>
+            <span class="gesture-hint" data-i18n="gesture_hint">Drag to orbit · Pinch to zoom</span>
             <div class="viewer-actions">
-              <button type="button" class="ctrl-btn" id="btn-reset-view">Reset View</button>
+              <button type="button" class="ctrl-btn" id="btn-reset-view" data-i18n="btn_reset">Reset View</button>
               <button type="button" class="ctrl-btn" id="btn-toggle-rotate" aria-pressed="true">Pause Rotate</button>
             </div>
           </div>
@@ -553,9 +597,9 @@
       <!-- Section 2: Animations & Simulation -->
       <section id="simulations" aria-labelledby="simulations-heading">
         <div class="section-header">
-          <span class="section-kicker">Section 2 · Inverse Design &amp; FEA</span>
-          <h2 class="section-title" id="simulations-heading">Topology Optimization &amp; PBC Deformation</h2>
-          <p class="section-desc">Sequential linear programming (SLP) evolution and periodic boundary condition (PBC) auxetic response.</p>
+          <span class="section-kicker" data-i18n="sec2_kicker">Section 2 · Inverse Design &amp; FEA</span>
+          <h2 class="section-title" id="simulations-heading" data-i18n="sec2_title">Topology Optimization &amp; PBC Deformation</h2>
+          <p class="section-desc" data-i18n="sec2_desc">Sequential linear programming (SLP) evolution and periodic boundary condition (PBC) auxetic response.</p>
         </div>
 
         <div class="video-grid">
@@ -573,11 +617,11 @@
             </div>
             <div class="video-body">
               <div class="video-meta">
-                <span class="video-badge">PBC · Evolution</span>
+                <span class="video-badge" data-i18n="v1_badge">PBC · Evolution</span>
                 <button type="button" class="video-toggle" aria-label="Pause video">Pause</button>
               </div>
-              <h3 class="video-title">SLP Topology Evolution (PBC)</h3>
-              <p class="video-caption">Iterative structural optimization under periodic boundary conditions.</p>
+              <h3 class="video-title" data-i18n="v1_title">SLP Topology Evolution (PBC)</h3>
+              <p class="video-caption" data-i18n="v1_caption">Iterative structural optimization under periodic boundary conditions.</p>
             </div>
           </article>
 
@@ -599,8 +643,8 @@
                 <span class="video-badge">ν_xy = −0.499</span>
                 <button type="button" class="video-toggle" aria-label="Pause video">Pause</button>
               </div>
-              <h3 class="video-title">PBC Auxetic Deformation (3×3)</h3>
-              <p class="video-caption">Lateral contraction/expansion across a 3×3 periodic tessellation (scale 1.5×).</p>
+              <h3 class="video-title" data-i18n="v2_title">PBC Auxetic Deformation (3×3)</h3>
+              <p class="video-caption" data-i18n="v2_caption">Lateral contraction/expansion across a 3×3 periodic tessellation (scale 1.5×).</p>
             </div>
           </article>
 
@@ -618,11 +662,11 @@
             </div>
             <div class="video-body">
               <div class="video-meta">
-                <span class="video-badge">Standard · Evolution</span>
+                <span class="video-badge" data-i18n="v3_badge">Standard · Evolution</span>
                 <button type="button" class="video-toggle" aria-label="Pause video">Pause</button>
               </div>
-              <h3 class="video-title">SLP Topology Evolution (Standard)</h3>
-              <p class="video-caption">Convergence of the inverse-designed auxetic unit-cell motif.</p>
+              <h3 class="video-title" data-i18n="v3_title">SLP Topology Evolution (Standard)</h3>
+              <p class="video-caption" data-i18n="v3_caption">Convergence of the inverse-designed auxetic unit-cell motif.</p>
             </div>
           </article>
 
@@ -644,8 +688,8 @@
                 <span class="video-badge">ν_xy = −0.480</span>
                 <button type="button" class="video-toggle" aria-label="Pause video">Pause</button>
               </div>
-              <h3 class="video-title">Standard Auxetic Deformation (3×3)</h3>
-              <p class="video-caption">Simulated 3×3 displacement field confirming negative Poisson's ratio (scale 1.5×).</p>
+              <h3 class="video-title" data-i18n="v4_title">Standard Auxetic Deformation (3×3)</h3>
+              <p class="video-caption" data-i18n="v4_caption">Simulated 3×3 displacement field confirming negative Poisson's ratio (scale 1.5×).</p>
             </div>
           </article>
         </div>
@@ -654,13 +698,13 @@
       <!-- Section 3: Code & References -->
       <section id="resources" aria-labelledby="resources-heading">
         <div class="section-header">
-          <span class="section-kicker">Section 3 · Open Source &amp; Literature</span>
-          <h2 class="section-title" id="resources-heading">Code &amp; References</h2>
+          <span class="section-kicker" data-i18n="sec3_kicker">Section 3 · Open Source &amp; Literature</span>
+          <h2 class="section-title" id="resources-heading" data-i18n="sec3_title">Code &amp; References</h2>
         </div>
 
         <div class="card resource-card">
           <div class="repo-block">
-            <p class="repo-desc">
+            <p class="repo-desc" data-i18n-html="repo_desc">
               Explore the <strong>structopt</strong> inverse-design solver, periodic boundary condition homogenization scripts, and CAD/STL generation tools on GitHub.
             </p>
             <a
@@ -671,27 +715,26 @@
               <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
               </svg>
-              View structopt on GitHub
+              <span data-i18n="repo_btn">View structopt on GitHub</span>
             </a>
           </div>
 
-          <h3 class="refs-heading">References</h3>
-          <!-- TODO: Replace placeholder citations and DOI URLs below with your exact poster bibliography -->
+          <h3 class="refs-heading" data-i18n="refs_heading">References</h3>
           <ol class="ref-list">
             <li class="ref-item">
-              <span class="ref-placeholder">[Placeholder 1] Author(s), &ldquo;Three-dimensional antichiral mechanical metamaterials with tunable negative Poisson&rsquo;s ratio,&rdquo; <em>Journal Name</em>, Year.</span>
+              R. Xia et al., <em>Phys. Status Solidi B</em> <strong>255</strong>, 1700343 (2018).
               <br>
-              <a class="doi-pill" href="https://doi.org/10.xxxx/placeholder-1" target="_blank" rel="noopener noreferrer">DOI: 10.xxxx/placeholder-1</a>
+              <a class="doi-pill" href="https://doi.org/10.1002/pssb.201700343" target="_blank" rel="noopener noreferrer">DOI: 10.1002/pssb.201700343</a>
             </li>
             <li class="ref-item">
-              <span class="ref-placeholder">[Placeholder 2] Author(s), &ldquo;Inverse design of auxetic metamaterials via sequential linear programming and periodic homogenization,&rdquo; <em>Journal Name</em>, Year.</span>
+              S. Maruo, O. Nakamura, &amp; S. Kawata, <em>Opt. Lett.</em> <strong>22</strong>, 132 (1997).
               <br>
-              <a class="doi-pill" href="https://doi.org/10.xxxx/placeholder-2" target="_blank" rel="noopener noreferrer">DOI: 10.xxxx/placeholder-2</a>
+              <a class="doi-pill" href="https://doi.org/10.1364/OL.22.000132" target="_blank" rel="noopener noreferrer">DOI: 10.1364/OL.22.000132</a>
             </li>
             <li class="ref-item">
-              <span class="ref-placeholder">[Placeholder 3] Author(s), &ldquo;Micro-stereolithography fabrication of 3D chiral/antichiral metamaterial lattices,&rdquo; <em>Journal Name</em>, Year.</span>
+              J. Bauer et al., <em>Adv. Mater.</em> <strong>29</strong>, 1701850 (2017).
               <br>
-              <a class="doi-pill" href="https://doi.org/10.xxxx/placeholder-3" target="_blank" rel="noopener noreferrer">DOI: 10.xxxx/placeholder-3</a>
+              <a class="doi-pill" href="https://doi.org/10.1002/adma.201701850" target="_blank" rel="noopener noreferrer">DOI: 10.1002/adma.201701850</a>
             </li>
           </ol>
         </div>
@@ -699,18 +742,163 @@
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-i18n="footer">
     CurioSeeds Doctoral Forum · Maruo Lab, Yokohama National University
   </footer>
 
   <script>
     (function () {
+      const TRANSLATIONS = {
+        en: {
+          page_title: '3D Antichiral Auxetic Metamaterials & Inverse Design | CurioSeeds',
+          forum_badge: 'CurioSeeds Doctoral Forum',
+          hero_title: '3D Antichiral Auxetic Metamaterials & Inverse Design',
+          hero_author: 'Bálint Nemes — Maruo Lab, Yokohama National University',
+          nav_viewer: '3D Unit Cell',
+          nav_simulations: 'Simulations',
+          nav_resources: 'Code & Refs',
+          sec1_kicker: 'Section 1 · Interactive Geometry',
+          sec1_title: '3D Antichiral Unit Cell & Lattice',
+          sec1_desc: 'Inspect the 3D-printable antichiral geometry in real time on your phone.',
+          btn_unit_cell: 'Unit Cell (1×1×1)',
+          btn_lattice: '5×5×5 Lattice',
+          gesture_hint: 'Drag to orbit · Pinch to zoom',
+          btn_reset: 'Reset View',
+          rotate_pause: 'Pause Rotate',
+          rotate_auto: 'Auto Rotate',
+          sec2_kicker: 'Section 2 · Inverse Design & FEA',
+          sec2_title: 'Topology Optimization & PBC Deformation',
+          sec2_desc: 'Sequential linear programming (SLP) evolution and periodic boundary condition (PBC) auxetic response.',
+          v1_badge: 'PBC · Evolution',
+          v1_title: 'SLP Topology Evolution (PBC)',
+          v1_caption: 'Iterative structural optimization under periodic boundary conditions.',
+          v2_title: 'PBC Auxetic Deformation (3×3)',
+          v2_caption: 'Lateral contraction/expansion across a 3×3 periodic tessellation (scale 1.5×).',
+          v3_badge: 'Standard · Evolution',
+          v3_title: 'SLP Topology Evolution (Standard)',
+          v3_caption: 'Convergence of the inverse-designed auxetic unit-cell motif.',
+          v4_title: 'Standard Auxetic Deformation (3×3)',
+          v4_caption: "Simulated 3×3 displacement field confirming negative Poisson's ratio (scale 1.5×).",
+          video_pause: 'Pause',
+          video_play: 'Play',
+          video_pause_aria: 'Pause video',
+          video_play_aria: 'Play video',
+          sec3_kicker: 'Section 3 · Open Source & Literature',
+          sec3_title: 'Code & References',
+          repo_desc: 'Explore the <strong>structopt</strong> inverse-design solver, periodic boundary condition homogenization scripts, and CAD/STL generation tools on GitHub.',
+          repo_btn: 'View structopt on GitHub',
+          refs_heading: 'References',
+          footer: 'CurioSeeds Doctoral Forum · Maruo Lab, Yokohama National University'
+        },
+        ja: {
+          page_title: '3D反キラル・オーセチックメタマテリアルと逆設計 | CurioSeeds',
+          forum_badge: 'CurioSeeds 博士フォーラム',
+          hero_title: '3D反キラル・オーセチックメタマテリアルと逆設計',
+          hero_author: 'Bálint Nemes — 横浜国立大学 丸尾研究室',
+          nav_viewer: '3D単位胞',
+          nav_simulations: 'シミュレーション',
+          nav_resources: 'コード・参考文献',
+          sec1_kicker: 'セクション 1 · インタラクティブ3D形状',
+          sec1_title: '3D反キラル単位胞・格子構造',
+          sec1_desc: '3Dプリント可能な反キラル構造をスマートフォン上でリアルタイムに確認できます。',
+          btn_unit_cell: '単位胞 (1×1×1)',
+          btn_lattice: '5×5×5 格子',
+          gesture_hint: 'ドラッグで回転 · ピンチで拡大縮小',
+          btn_reset: '視点をリセット',
+          rotate_pause: '回転停止',
+          rotate_auto: '自動回転',
+          sec2_kicker: 'セクション 2 · 逆設計・有限要素解析',
+          sec2_title: 'トポロジー最適化と周期境界条件 (PBC) 変形',
+          sec2_desc: '逐次線形計画法（SLP）による構造進化と、周期境界条件（PBC）下でのオーセチック変形挙動。',
+          v1_badge: 'PBC · 最適化過程',
+          v1_title: 'SLPトポロジー最適化過程（PBC）',
+          v1_caption: '周期境界条件下における反復的な構造最適化の収束過程。',
+          v2_title: 'PBCオーセチック変形（3×3周期構造）',
+          v2_caption: '3×3周期配列における横方向の膨張・収縮挙動（変位倍率 1.5倍）。',
+          v3_badge: '標準 · 最適化過程',
+          v3_title: 'SLPトポロジー最適化過程（標準）',
+          v3_caption: '逆設計されたオーセチック単位胞モチーフの最適化収束過程。',
+          v4_title: '標準オーセチック変形（3×3周期構造）',
+          v4_caption: '負のポアソン比を示す3×3変位場シミュレーション（変位倍率 1.5倍）。',
+          video_pause: '一時停止',
+          video_play: '再生',
+          video_pause_aria: '動画を停止',
+          video_play_aria: '動画を再生',
+          sec3_kicker: 'セクション 3 · オープンソース・参考文献',
+          sec3_title: 'コード・参考文献',
+          repo_desc: '逆設計ソルバー <strong>structopt</strong>、周期境界条件均質化スクリプト、CAD/STL生成ツールをGitHubで確認できます。',
+          repo_btn: 'GitHubで structopt を見る',
+          refs_heading: '参考文献',
+          footer: 'CurioSeeds 博士フォーラム · 横浜国立大学 丸尾研究室'
+        }
+      };
+
+      let currentLang = 'en';
       const viewer = document.getElementById('auxetic-viewer');
       const btnUnitCell = document.getElementById('btn-unit-cell');
       const btnLattice = document.getElementById('btn-lattice');
       const btnReset = document.getElementById('btn-reset-view');
       const btnRotate = document.getElementById('btn-toggle-rotate');
+      const btnLangEn = document.getElementById('lang-en');
+      const btnLangJa = document.getElementById('lang-ja');
       const DEFAULT_ORBIT = '35deg 68deg 105%';
+
+      function syncRotateLabel() {
+        const dict = TRANSLATIONS[currentLang];
+        const isRotating = viewer.hasAttribute('auto-rotate');
+        btnRotate.textContent = isRotating ? dict.rotate_pause : dict.rotate_auto;
+        btnRotate.setAttribute('aria-pressed', isRotating ? 'true' : 'false');
+      }
+
+      function syncAllVideoLabels() {
+        const dict = TRANSLATIONS[currentLang];
+        document.querySelectorAll('.video-card').forEach(function (card) {
+          const video = card.querySelector('video');
+          const toggle = card.querySelector('.video-toggle');
+          if (!video || !toggle) return;
+          toggle.textContent = video.paused ? dict.video_play : dict.video_pause;
+          toggle.setAttribute('aria-label', video.paused ? dict.video_play_aria : dict.video_pause_aria);
+        });
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === 'ja' ? 'ja' : 'en';
+        const dict = TRANSLATIONS[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = dict.page_title;
+
+        btnLangEn.setAttribute('aria-pressed', currentLang === 'en' ? 'true' : 'false');
+        btnLangJa.setAttribute('aria-pressed', currentLang === 'ja' ? 'true' : 'false');
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n-html');
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        syncRotateLabel();
+        syncAllVideoLabels();
+
+        try {
+          localStorage.setItem('structopt_lang', currentLang);
+        } catch (e) {}
+      }
+
+      btnLangEn.addEventListener('click', function () {
+        applyLanguage('en');
+      });
+
+      btnLangJa.addEventListener('click', function () {
+        applyLanguage('ja');
+      });
 
       function selectModel(activeBtn, inactiveBtn) {
         const src = activeBtn.getAttribute('data-src');
@@ -743,13 +931,10 @@
         const isRotating = viewer.hasAttribute('auto-rotate');
         if (isRotating) {
           viewer.removeAttribute('auto-rotate');
-          btnRotate.textContent = 'Auto Rotate';
-          btnRotate.setAttribute('aria-pressed', 'false');
         } else {
           viewer.setAttribute('auto-rotate', '');
-          btnRotate.textContent = 'Pause Rotate';
-          btnRotate.setAttribute('aria-pressed', 'true');
         }
+        syncRotateLabel();
       });
 
       const videoCards = document.querySelectorAll('.video-card');
@@ -759,8 +944,9 @@
         if (!video || !toggle) return;
 
         function syncLabel() {
-          toggle.textContent = video.paused ? 'Play' : 'Pause';
-          toggle.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+          const dict = TRANSLATIONS[currentLang];
+          toggle.textContent = video.paused ? dict.video_play : dict.video_pause;
+          toggle.setAttribute('aria-label', video.paused ? dict.video_play_aria : dict.video_pause_aria);
         }
 
         toggle.addEventListener('click', function () {
@@ -794,6 +980,22 @@
           observer.observe(video);
         });
       }
+
+      let initialLang = 'en';
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get('lang');
+        if (qLang === 'ja' || qLang === 'en') {
+          initialLang = qLang;
+        } else {
+          const saved = localStorage.getItem('structopt_lang');
+          if (saved === 'ja' || saved === 'en') {
+            initialLang = saved;
+          }
+        }
+      } catch (e) {}
+
+      applyLanguage(initialLang);
     })();
   </script>
 </body>
