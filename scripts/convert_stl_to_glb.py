@@ -24,12 +24,12 @@ BASE_COLOR_LINEAR = [
 ]
 
 CONVERSIONS = [
-    ("assets/antichiral.STL", "assets/unit_cell.glb"),
-    ("assets/3D-antitetrachiral-5x5x5_compact.stl", "assets/lattice_5x5x5.glb"),
+    ("assets/antichiral.STL", "assets/unit_cell.glb", 0.0),
+    ("assets/3D-antitetrachiral-5x5x5_compact.stl", "assets/lattice_5x5x5.glb", -90.0),
 ]
 
 
-def _convert_with_trimesh(src: Path, dst: Path) -> bool:
+def _convert_with_trimesh(src: Path, dst: Path, rot_x_deg: float = 0.0) -> bool:
     """Try converting via trimesh if installed; return False if unavailable."""
     try:
         import numpy as np
@@ -49,6 +49,9 @@ def _convert_with_trimesh(src: Path, dst: Path) -> bool:
 
     mesh.apply_translation(-center)
     mesh.apply_scale(scale)
+    if rot_x_deg:
+        rot = trimesh.transformations.rotation_matrix(math.radians(rot_x_deg), [1, 0, 0])
+        mesh.apply_transform(rot)
 
     material = trimesh.visual.material.PBRMaterial(
         name="RoyalBlue",
@@ -105,7 +108,12 @@ def _face_normal(
     return (nx / length, ny / length, nz / length)
 
 
-def _convert_pure_python(src: Path, dst: Path) -> None:
+def _rotate_x(vec: tuple[float, float, float], cos_a: float, sin_a: float) -> tuple[float, float, float]:
+    """Rotate a 3D vector around the X axis."""
+    return (vec[0], vec[1] * cos_a - vec[2] * sin_a, vec[1] * sin_a + vec[2] * cos_a)
+
+
+def _convert_pure_python(src: Path, dst: Path, rot_x_deg: float = 0.0) -> None:
     """Convert binary STL to GLB 2.0 without external dependencies."""
     triangles = _read_binary_stl_triangles(src)
     if not triangles:
@@ -125,6 +133,10 @@ def _convert_pure_python(src: Path, dst: Path) -> None:
     max_extent = max(maxs[i] - mins[i] for i in range(3))
     scale = 1.0 / max_extent if max_extent > 0.0 else 1.0
 
+    rad = math.radians(rot_x_deg)
+    cos_a = math.cos(rad)
+    sin_a = math.sin(rad)
+
     pos_buf = bytearray()
     nrm_buf = bytearray()
     pos_min = [float("inf")] * 3
@@ -132,14 +144,15 @@ def _convert_pure_python(src: Path, dst: Path) -> None:
     vertex_count = len(triangles) * 3
 
     for v0, v1, v2 in triangles:
-        n = _face_normal(v0, v1, v2)
+        n = _rotate_x(_face_normal(v0, v1, v2), cos_a, sin_a)
         for v in (v0, v1, v2):
             cx = (v[0] - center[0]) * scale
             cy = (v[1] - center[1]) * scale
             cz = (v[2] - center[2]) * scale
-            pos_buf += struct.pack("<3f", cx, cy, cz)
+            rx, ry, rz = _rotate_x((cx, cy, cz), cos_a, sin_a)
+            pos_buf += struct.pack("<3f", rx, ry, rz)
             nrm_buf += struct.pack("<3f", n[0], n[1], n[2])
-            for i, coord in enumerate((cx, cy, cz)):
+            for i, coord in enumerate((rx, ry, rz)):
                 if coord < pos_min[i]:
                     pos_min[i] = coord
                 if coord > pos_max[i]:
@@ -230,13 +243,13 @@ def _convert_pure_python(src: Path, dst: Path) -> None:
 
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
-    for src_rel, dst_rel in CONVERSIONS:
+    for src_rel, dst_rel, rot_x_deg in CONVERSIONS:
         src = root / src_rel
         dst = root / dst_rel
         if not src.exists():
             raise FileNotFoundError(f"Missing STL file: {src}")
-        if not _convert_with_trimesh(src, dst):
-            _convert_pure_python(src, dst)
+        if not _convert_with_trimesh(src, dst, rot_x_deg):
+            _convert_pure_python(src, dst, rot_x_deg)
 
 
 if __name__ == "__main__":
