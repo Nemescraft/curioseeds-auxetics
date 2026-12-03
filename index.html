@@ -236,16 +236,17 @@
     }
 
     .seg-btn {
-      flex: 1 1 0;
+      flex: 1 1 auto;
       border: 0;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: clamp(0.68rem, 3vw, 0.78rem);
       font-weight: 600;
-      padding: 8px 12px;
+      padding: 8px 6px;
       border-radius: var(--radius-pill);
       cursor: pointer;
+      white-space: nowrap;
       transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
@@ -272,6 +273,35 @@
       model-viewer {
         height: 420px;
       }
+    }
+
+    .anim-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: #FAFBFD;
+    }
+
+    .anim-controls[hidden] {
+      display: none;
+    }
+
+    .anim-scrub {
+      flex: 1 1 auto;
+      min-width: 0;
+      accent-color: var(--royal);
+      cursor: pointer;
+    }
+
+    .anim-phase {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 44px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
     }
 
     .viewer-footer {
@@ -326,6 +356,9 @@
     @media (min-width: 640px) {
       .video-grid {
         grid-template-columns: 1fr 1fr;
+      }
+      .video-card--featured {
+        grid-column: 1 / -1;
       }
     }
 
@@ -508,6 +541,17 @@
                 aria-pressed="false">
                 5×5×5 Lattice
               </button>
+              <button
+                type="button"
+                class="seg-btn"
+                id="btn-deforming"
+                data-src="assets/auxetic_periodic_3x3x3.glb"
+                data-alt="Animated 3 by 3 by 3 periodic antitetrachiral auxetic supercell under compression"
+                data-animated="true"
+                data-i18n="btn_deforming"
+                aria-pressed="false">
+                3×3×3 Deforming
+              </button>
             </div>
           </div>
 
@@ -516,6 +560,7 @@
               id="auxetic-viewer"
               src="assets/unit_cell.glb"
               alt="3D antichiral auxetic unit cell geometry"
+              autoplay
               camera-controls
               touch-action="pan-y"
               auto-rotate
@@ -529,6 +574,12 @@
               min-camera-orbit="auto auto 45%"
               max-camera-orbit="auto auto 220%">
             </model-viewer>
+          </div>
+
+          <div class="anim-controls" id="anim-controls" hidden>
+            <button type="button" class="ctrl-btn" id="btn-anim-toggle" aria-pressed="true">Pause</button>
+            <input type="range" class="anim-scrub" id="anim-scrub" min="0" max="4" step="0.02" value="0" aria-label="Animation phase">
+            <span class="anim-phase" id="anim-phase">0.00 s</span>
           </div>
 
           <div class="viewer-footer">
@@ -550,6 +601,28 @@
         </div>
 
         <div class="video-grid">
+          <article class="card video-card video-card--featured">
+            <div class="video-frame">
+              <video
+                src="assets/auxetic_periodic_3x3x3.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="3D finite element deformation of a 3 by 3 by 3 periodic antitetrachiral auxetic supercell">
+              </video>
+            </div>
+            <div class="video-body">
+              <div class="video-meta">
+                <span class="video-badge" data-i18n="v0_badge">3D · Periodic (3×3×3)</span>
+                <button type="button" class="video-toggle" aria-label="Pause video">Pause</button>
+              </div>
+              <h3 class="video-title" data-i18n="v0_title">3D Antitetrachiral Deformation (3×3×3)</h3>
+              <p class="video-caption" data-i18n="v0_caption">PyVista finite-element deformation of a 3×3×3 periodic supercell.</p>
+            </div>
+          </article>
+
           <article class="card video-card">
             <div class="video-frame">
               <video
@@ -692,6 +765,7 @@
           sec1_desc: 'Inspect the 3D-printable antichiral geometry in real time on your phone.',
           btn_unit_cell: 'Unit Cell (1×1×1)',
           btn_lattice: '5×5×5 Lattice',
+          btn_deforming: '3×3×3 Deforming',
           gesture_hint: 'Drag to orbit · Pinch to zoom',
           btn_reset: 'Reset View',
           rotate_pause: 'Pause Rotate',
@@ -699,6 +773,9 @@
           sec2_kicker: 'Section 2 · Inverse Design & FEA',
           sec2_title: 'Topology Optimization & PBC Deformation',
           sec2_desc: 'Sequential linear programming (SLP) evolution and periodic boundary condition (PBC) auxetic response.',
+          v0_badge: '3D · Periodic (3×3×3)',
+          v0_title: '3D Antitetrachiral Deformation (3×3×3)',
+          v0_caption: 'PyVista finite-element deformation of a 3×3×3 periodic supercell.',
           v1_badge: 'PBC · Evolution',
           v1_title: 'SLP Topology Evolution (PBC)',
           v1_caption: 'Iterative structural optimization under periodic boundary conditions.',
@@ -730,6 +807,7 @@
           sec1_desc: '3Dプリント可能な反キラル構造をスマートフォン上でリアルタイムに確認できます。',
           btn_unit_cell: '単位胞 (1×1×1)',
           btn_lattice: '5×5×5 格子',
+          btn_deforming: '3×3×3 変形',
           gesture_hint: 'ドラッグで回転 · ピンチで拡大縮小',
           btn_reset: '視点をリセット',
           rotate_pause: '回転停止',
@@ -737,6 +815,9 @@
           sec2_kicker: 'セクション 2 · 逆設計・有限要素解析',
           sec2_title: 'トポロジー最適化と周期境界条件 (PBC) 変形',
           sec2_desc: '逐次線形計画法（SLP）による構造進化と、周期境界条件（PBC）下でのオーセチック変形挙動。',
+          v0_badge: '3D · 周期構造 (3×3×3)',
+          v0_title: '3D反テトラキラル変形（3×3×3周期構造）',
+          v0_caption: '3×3×3周期スーパーセルのPyVista有限要素変形シミュレーション。',
           v1_badge: 'PBC · 最適化過程',
           v1_title: 'SLPトポロジー最適化過程（PBC）',
           v1_caption: '周期境界条件下における反復的な構造最適化の収束過程。',
@@ -761,11 +842,25 @@
       const viewer = document.getElementById('auxetic-viewer');
       const btnUnitCell = document.getElementById('btn-unit-cell');
       const btnLattice = document.getElementById('btn-lattice');
+      const btnDeforming = document.getElementById('btn-deforming');
+      const modelButtons = [btnUnitCell, btnLattice, btnDeforming];
+      const animControls = document.getElementById('anim-controls');
+      const btnAnimToggle = document.getElementById('btn-anim-toggle');
+      const animScrub = document.getElementById('anim-scrub');
+      const animPhase = document.getElementById('anim-phase');
       const btnReset = document.getElementById('btn-reset-view');
       const btnRotate = document.getElementById('btn-toggle-rotate');
       const btnLangEn = document.getElementById('lang-en');
       const btnLangJa = document.getElementById('lang-ja');
       const DEFAULT_ORBIT = '35deg 68deg 105%';
+      let isAnimatedModel = false;
+
+      function syncAnimLabel() {
+        const dict = TRANSLATIONS[currentLang];
+        const paused = Boolean(viewer.paused);
+        btnAnimToggle.textContent = paused ? dict.video_play : dict.video_pause;
+        btnAnimToggle.setAttribute('aria-pressed', paused ? 'false' : 'true');
+      }
 
       function syncRotateLabel() {
         const dict = TRANSLATIONS[currentLang];
@@ -801,6 +896,7 @@
           }
         });
 
+        syncAnimLabel();
         syncRotateLabel();
         syncAllVideoLabels();
 
@@ -817,24 +913,69 @@
         applyLanguage('ja');
       });
 
-      function selectModel(activeBtn, inactiveBtn) {
+      function selectModel(activeBtn) {
         const src = activeBtn.getAttribute('data-src');
         const alt = activeBtn.getAttribute('data-alt');
+        isAnimatedModel = activeBtn.getAttribute('data-animated') === 'true';
         if (viewer.getAttribute('src') !== src) {
           viewer.setAttribute('src', src);
           viewer.setAttribute('alt', alt);
         }
-        activeBtn.setAttribute('aria-pressed', 'true');
-        inactiveBtn.setAttribute('aria-pressed', 'false');
+        modelButtons.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn === activeBtn ? 'true' : 'false');
+        });
+        animControls.hidden = !isAnimatedModel;
+        if (isAnimatedModel) {
+          animScrub.value = '0';
+          animPhase.textContent = '0.00 s';
+          syncAnimLabel();
+        }
       }
 
-      btnUnitCell.addEventListener('click', function () {
-        selectModel(btnUnitCell, btnLattice);
+      modelButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectModel(btn);
+        });
       });
 
-      btnLattice.addEventListener('click', function () {
-        selectModel(btnLattice, btnUnitCell);
+      viewer.addEventListener('load', function () {
+        if (isAnimatedModel && viewer.duration > 0) {
+          animScrub.max = viewer.duration.toFixed(2);
+          if (typeof viewer.play === 'function') {
+            viewer.play();
+          }
+          syncAnimLabel();
+        }
       });
+
+      btnAnimToggle.addEventListener('click', function () {
+        if (!isAnimatedModel) return;
+        if (viewer.paused) {
+          if (typeof viewer.play === 'function') viewer.play();
+        } else {
+          if (typeof viewer.pause === 'function') viewer.pause();
+        }
+        syncAnimLabel();
+      });
+
+      animScrub.addEventListener('input', function () {
+        if (!isAnimatedModel) return;
+        if (typeof viewer.pause === 'function') viewer.pause();
+        const t = parseFloat(animScrub.value);
+        viewer.currentTime = t;
+        animPhase.textContent = t.toFixed(2) + ' s';
+        syncAnimLabel();
+      });
+
+      function syncAnimationScrubber() {
+        if (isAnimatedModel && !viewer.paused && viewer.duration > 0) {
+          const t = viewer.currentTime || 0;
+          animScrub.value = t;
+          animPhase.textContent = t.toFixed(2) + ' s';
+        }
+        requestAnimationFrame(syncAnimationScrubber);
+      }
+      requestAnimationFrame(syncAnimationScrubber);
 
       btnReset.addEventListener('click', function () {
         viewer.cameraOrbit = DEFAULT_ORBIT;
