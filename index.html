@@ -357,9 +357,10 @@
       .video-grid {
         grid-template-columns: 1fr 1fr;
       }
-      .video-card--featured {
-        grid-column: 1 / -1;
-      }
+    }
+
+    .section-stack-card {
+      margin-top: 14px;
     }
 
     .video-card {
@@ -590,6 +591,28 @@
             </div>
           </div>
         </div>
+
+        <article class="card video-card section-stack-card">
+          <div class="video-frame">
+            <video
+              src="assets/auxetic_periodic_3x3x3.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="3D finite element deformation of a 3 by 3 by 3 periodic antitetrachiral auxetic supercell">
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="video-meta">
+              <span class="video-badge" data-i18n="v0_badge">3D · Periodic (3×3×3)</span>
+              <button type="button" class="video-toggle" aria-label="Pause video">Pause</button>
+            </div>
+            <h3 class="video-title" data-i18n="v0_title">3D Antitetrachiral Deformation (3×3×3)</h3>
+            <p class="video-caption" data-i18n="v0_caption">PyVista finite-element deformation of a 3×3×3 periodic supercell.</p>
+          </div>
+        </article>
       </section>
 
       <!-- Section 2: Animations & Simulation -->
@@ -601,28 +624,6 @@
         </div>
 
         <div class="video-grid">
-          <article class="card video-card video-card--featured">
-            <div class="video-frame">
-              <video
-                src="assets/auxetic_periodic_3x3x3.mp4"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                aria-label="3D finite element deformation of a 3 by 3 by 3 periodic antitetrachiral auxetic supercell">
-              </video>
-            </div>
-            <div class="video-body">
-              <div class="video-meta">
-                <span class="video-badge" data-i18n="v0_badge">3D · Periodic (3×3×3)</span>
-                <button type="button" class="video-toggle" aria-label="Pause video">Pause</button>
-              </div>
-              <h3 class="video-title" data-i18n="v0_title">3D Antitetrachiral Deformation (3×3×3)</h3>
-              <p class="video-caption" data-i18n="v0_caption">PyVista finite-element deformation of a 3×3×3 periodic supercell.</p>
-            </div>
-          </article>
-
           <article class="card video-card">
             <div class="video-frame">
               <video
